@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "d1-rest",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "test",
+          "database_id": "02932ccc-4bb9-48bd-9846-49af251618b3"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "c3a8ed2b80374303a789906e77204313",
+            "binding": "SECRET",
+            "secret_name": "d1_test_db"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
